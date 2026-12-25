@@ -12,7 +12,55 @@ let filter='All trips',donate,before=''
 const money=n=>'₹'+n.toLocaleString('en-IN')
 function el(tag,value,parent){const x=document.createElement(tag);x.textContent=value;parent.append(x);return x}
 function openBox(form=false){detail.replaceChildren();upload.hidden=!form;dialog.showModal();dialog.scrollTop=0}
-function show(t){openBox();const img=el('img','',detail);img.src=t.img;img.alt=t.place;el('h2',t.place,detail);el('strong',money(t.cost)+' / day',detail);el('p',t.state+' · '+(t.id?'Community trip':'Sample budget'),detail);el('p',t.plan,detail);const a=el('a','Find on Google Maps ↗',detail);a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t.place+', '+t.state+', India');a.target='_blank';a.rel='noopener'}
+const group = {travellers: 2, total: 6000}
+
+function addBudget(cost) {
+  const panel = el('fieldset', '', detail)
+  panel.className = 'stay-budget'
+  el('legend', 'How long can we stay?', panel)
+  const inputs = el('div', '', panel)
+  function field(name, value, min, max) {
+    const label = el('label', name, inputs)
+    const input = el('input', '', label)
+    Object.assign(input, {type: 'number', value, min, max, step: 1, required: true})
+    input.addEventListener('input', update)
+    return input
+  }
+  const travellers = field('Travellers', group.travellers, 1, 50)
+  const total = field('Group budget (₹)', group.total, 0, 100000000)
+  const result = el('output', '', panel)
+  result.setAttribute('aria-live', 'polite')
+  el('small', 'Excludes travel to and from the destination.', panel)
+  function update() {
+    const plan = stayBudget(cost, travellers.valueAsNumber, total.valueAsNumber)
+    if (!plan) {
+      result.textContent = 'Enter 1–50 travellers and a whole-rupee budget up to ₹10,00,00,000.'
+      return
+    }
+    group.travellers = travellers.valueAsNumber
+    group.total = total.valueAsNumber
+    const days = plan.days === 1 ? '1 full day' : plan.days + ' full days'
+    result.textContent = days + ' at ' + money(plan.perDay) + ' per day for the group. ' +
+      money(plan.remainder) + ' left. Add ' + money(plan.nextDay) + ' for one more day.'
+  }
+  update()
+}
+
+function show(t) {
+  openBox()
+  const img = el('img', '', detail)
+  img.src = t.img
+  img.alt = t.place
+  el('h2', t.place, detail)
+  el('strong', money(t.cost) + ' / day', detail)
+  el('p', t.state + ' · ' + (t.id ? 'Community trip' : 'Sample budget'), detail)
+  el('p', t.plan, detail)
+  addBudget(t.cost)
+  const a = el('a', 'Find on Google Maps ↗', detail)
+  a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t.place + ', ' + t.state + ', India')
+  a.target = '_blank'
+  a.rel = 'noopener'
+}
 function render(){
  grid.replaceChildren()
  for(const t of trips){
