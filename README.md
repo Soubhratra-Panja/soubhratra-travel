@@ -2,23 +2,17 @@
 
 Run Start.cmd on Windows with Node 24 installed, or run node server.mjs and visit http://127.0.0.1:8787. Keep the terminal open. The local database stays on this PC.
 
-## Publish
+## Live website
 
-Create an empty public repository named soubhratra-travel on GitHub. From this folder, if using the ZIP, first run git init, git add . and git commit -m "Initial site". Then run git branch -M main, git remote add origin https://github.com/YOUR_USERNAME/soubhratra-travel.git and git push -u origin main.
+https://soubhratra-travel.pages.dev/
 
-Cloudflare Workers serves the website and D1 stores approved and pending submissions. From this directory run each command separately.
+Cloudflare Pages direct upload with D1 database soubhratra-travel bound as DB in Production. GitHub Pages redirects to Cloudflare. GitHub commits do not automatically update the Cloudflare deployment.
 
-    npm install --no-save wrangler
-    npx wrangler login
-    npx wrangler d1 create soubhratra-travel
+To update, copy the contents of public into a fresh directory and add worker.mjs as _worker.js alongside index.html. Zip those files at the archive root. Use Create deployment in the Cloudflare Pages project and upload the ZIP to Production. The Worker creates the posts table if needed.
 
-Replace REPLACE_WITH_D1_ID in wrangler.toml with the returned database ID.
+## Review from the dashboard
 
-    npx wrangler d1 execute soubhratra-travel --remote --file=schema.sql
-    npx wrangler deploy
-
-Choose a workers.dev subdomain if prompted. Use the printed URL. Free tier limits apply. Local posts are separate from the hosted database.
-
+Open Cloudflare D1, soubhratra-travel, Explore Data, posts. Pending rows have live = 0. Check the photo and trip details before changing live to 1. The first test marked Upload check only should stay private. The command-line option below saves the JPEG for visual inspection. For remote use, install Wrangler with npm install --no-save wrangler and run npx wrangler login.
 ## Moderate
 
 Run from the project folder. Replace local with remote for Cloudflare and replace 1 with the post ID.
@@ -32,7 +26,7 @@ View saves the submitted photo under review/ and prints the itinerary. Inspect b
 
 ## Donations
 
-Set DONATE_URL to your HTTPS payment page in Cloudflare Worker settings and redeploy. Locally set the same environment variable before starting Node. Until configured the button displays a coming-soon message.
+Set DONATE_URL to your HTTPS payment page in Cloudflare Pages production variables and redeploy. Locally set the same environment variable before starting Node. Until configured the button displays a coming-soon message.
 
 ## Starter photography
 
@@ -45,3 +39,4 @@ Unsplash images from https://images.unsplash.com/photo- followed by the IDs belo
     4 1587474260584-136574528ed5
     7 1599661046289-e31897846e41
     8 1626621341517-bbf3d9990a23
+

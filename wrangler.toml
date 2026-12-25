@@ -7,4 +7,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "soubhratra-travel"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "031a39e1-d91b-4832-a4a8-0bde8823f2be"
