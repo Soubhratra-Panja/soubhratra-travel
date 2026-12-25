@@ -2,6 +2,10 @@
 
 Run Start.cmd on Windows with Node 24 installed, or run node server.mjs and visit http://127.0.0.1:8787. Keep the terminal open. The local database stays on this PC.
 
+Open a trip to estimate how many full days a group can afford. The calculator carries your headcount and budget between destinations while the page is open. It shows the leftover amount and how much more the group needs for another day. Travel to and from the destination is excluded.
+
+Run `node --test travel.test.mjs` with Node 24 to check the calculator, local assets and gallery API. The tests use an in-memory database and a sample photograph.
+
 ## Live website
 
 https://soubhratra-travel.pages.dev/
