@@ -1,0 +1,6 @@
+*.sqlite*
+.wrangler/
+node_modules/
+.env*
+.dev.vars*
+review/

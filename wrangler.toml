@@ -1,0 +1,10 @@
+name = "soubhratra-travel"
+main = "worker.mjs"
+compatibility_date = "2025-09-01"
+[assets]
+directory = "./public"
+binding = "ASSETS"
+[[d1_databases]]
+binding = "DB"
+database_name = "soubhratra-travel"
+database_id = "REPLACE_WITH_D1_ID"
