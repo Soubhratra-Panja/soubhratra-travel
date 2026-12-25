@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Travel by Soubhratra • India on a budget</title><link rel="stylesheet" href="style.css">
+<header><strong><i>✳</i> Travel <small>by Soubhratra</small></strong><button id="give">♡ Donate</button><button class="dark" id="add">＋ Share a trip</button></header>
+<main>
+<section><div><b>✳ &nbsp; INDIA ON A BUDGET</b><h1>Big trips.<br>Small <em>spends.</em></h1><p>Real places, day plans and rupee-by-rupee budgets.</p>
+<form id="search"><span>⚲</span><input id="query" type="search" placeholder="Search a place or state" aria-label="Search a place or state"><button>Explore ↗</button></form></div>
+<button id="feature">⌖ &nbsp; Alappuzha, Kerala &nbsp; ↗</button></section>
+<article><h2>Explore India</h2><select id="budget" aria-label="Maximum daily budget"><option value="999999">Any budget</option><option value="1000">Up to ₹1,000</option><option value="1500">Up to ₹1,500</option><option value="2000">Up to ₹2,000</option></select></article>
+<nav></nav><div id="grid"></div><button hidden id="more">Load more</button><p id="status" role="status"></p>
+<footer>Travel by Soubhratra &nbsp; ✳ &nbsp; Starter plans use illustrative costs per person, excluding travel to the destination. Community posts are personal estimates.</footer>
+</main>
+<dialog id="modal"><button id="close" aria-label="Close">×</button><div id="detail"></div>
+<form id="upload" hidden><h2>Share your trip</h2>Anywhere in India. No account needed.
+<label>Your photo<input type="file" required accept="image/jpeg,image/png,image/webp"></label>
+<label>Place<input required maxlength="60" placeholder="e.g. Udaipur"></label>
+<label>State or union territory<input required maxlength="55" placeholder="Rajasthan"></label>
+<label>Daily cost per person (₹)<input type="number" min="1" max="999999" required></label>
+<label>One-day plan and expenses<textarea required maxlength="800" rows="4" placeholder="Where did you go? What did you spend?"></textarea></label>
+<p>Share only photos you have permission to publish. Leave out personal details. Trips appear after review.</p><button class="dark">Submit for review</button><p role="status"></p></form></dialog>
+<script src="app.js"></script></html>
